@@ -8,246 +8,128 @@
 
 <style>
 :root {
-  --bg: #080d19;
-  --panel: #111a2b;
-  --panel2: #162238;
-  --border: #263650;
-  --text: #edf3ff;
-  --muted: #91a2bd;
-  --blue: #58a6ff;
-  --green: #36d399;
-  --red: #ff657a;
-  --yellow: #f5bd4f;
+  --bg:#080d19; --panel:#111a2b; --panel2:#162238;
+  --border:#263650; --text:#edf3ff; --muted:#91a2bd;
+  --blue:#58a6ff; --green:#36d399; --red:#ff657a;
+  --yellow:#f5bd4f;
 }
-
-* { box-sizing: border-box; }
-
+* { box-sizing:border-box; }
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, Segoe UI, Arial, sans-serif;
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
 }
-
 header {
-  padding: 20px 5%;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  background: #0d1525;
+  padding:20px 5%; border-bottom:1px solid var(--border);
+  display:flex; justify-content:space-between; align-items:center;
+  gap:15px; flex-wrap:wrap; background:#0d1525;
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
+.brand { display:flex; align-items:center; gap:12px; }
 .logo {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: #17365c;
-  color: #75baff;
-  font-size: 23px;
+  width:42px; height:42px; display:grid; place-items:center;
+  border-radius:12px; background:#17365c; color:#75baff;
+  font-size:23px; font-weight:bold;
 }
-
-h1 { font-size: 21px; margin: 0; }
-.subtitle { color: var(--muted); font-size: 12px; margin-top: 4px; }
-
-.connection {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--muted);
+h1 { font-size:21px; margin:0; }
+.subtitle { color:var(--muted); font-size:12px; margin-top:4px; }
+.connection { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
+.dot { width:9px; height:9px; border-radius:50%; background:var(--yellow); }
+.dot.online { background:var(--green); }
+.dot.offline { background:var(--red); }
+main { max-width:1500px; margin:auto; padding:30px 5%; }
+.page-heading,.section-heading {
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:12px;
 }
-
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--yellow);
-}
-
-.dot.online { background: var(--green); }
-.dot.offline { background: var(--red); }
-
-main {
-  max-width: 1450px;
-  margin: auto;
-  padding: 30px 5%;
-}
-
-.page-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 25px;
-}
-
-h2 { margin: 0; font-size: 23px; }
-.muted { color: var(--muted); font-size: 13px; margin-top: 7px; }
-
+.page-heading { margin-bottom:25px; }
+h2 { margin:0; font-size:23px; }
+h3 { margin:0; font-size:16px; }
+.muted { color:var(--muted); font-size:13px; margin-top:7px; }
 button {
-  border: 0;
-  padding: 11px 16px;
-  border-radius: 8px;
-  color: white;
-  background: #2366b5;
-  cursor: pointer;
-  font-weight: 600;
+  border:0; padding:11px 16px; border-radius:8px;
+  color:white; background:#2366b5; cursor:pointer; font-weight:600;
 }
-
-button:hover { background: #347fda; }
-button:disabled { opacity: .5; cursor: wait; }
-
+button:hover { background:#347fda; }
+button:disabled { opacity:.5; cursor:wait; }
 .metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 22px;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px; margin-bottom:22px;
 }
-
-.card, .section {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 13px;
+.card,.section {
+  background:var(--panel); border:1px solid var(--border);
+  border-radius:13px;
 }
-
-.card { padding: 21px; }
-
-.card-label {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.metric-value {
-  font-size: 32px;
-  font-weight: 700;
-  margin-top: 14px;
-}
-
-.metric-note {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 8px;
-}
-
-.blue { color: var(--blue); }
-.green { color: var(--green); }
-.red { color: var(--red); }
-.yellow { color: var(--yellow); }
-
-.section { padding: 22px; margin-bottom: 22px; }
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-}
-
-.section-heading h3 { margin: 0; font-size: 16px; }
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 13px;
-}
-
+.card { padding:20px; }
+.card-label { color:var(--muted); font-size:13px; }
+.metric-value { font-size:32px; font-weight:700; margin-top:14px; }
+.metric-note { font-size:12px; color:var(--muted); margin-top:8px; }
+.blue { color:var(--blue); }
+.green { color:var(--green); }
+.red { color:var(--red); }
+.yellow { color:var(--yellow); }
+.section { padding:22px; margin-bottom:22px; }
+.section-heading { margin-bottom:18px; }
+table { width:100%; border-collapse:collapse; text-align:left; font-size:13px; }
 th {
-  color: var(--muted);
-  font-weight: 500;
-  padding: 13px 10px;
-  border-bottom: 1px solid var(--border);
+  color:var(--muted); font-weight:500; padding:13px 10px;
+  border-bottom:1px solid var(--border); white-space:nowrap;
 }
-
-td {
-  padding: 15px 10px;
-  border-bottom: 1px solid #202d43;
-}
-
-tr:last-child td { border-bottom: none; }
-
+td { padding:14px 10px; border-bottom:1px solid #202d43; }
+tr:last-child td { border-bottom:none; }
+tbody tr { cursor:pointer; }
+tbody tr:hover { background:#17243a; }
+tbody tr.selected { background:#1a3150; }
 .pill {
-  display: inline-block;
-  border-radius: 20px;
-  padding: 5px 9px;
-  font-size: 11px;
-  font-weight: 700;
-  background: #27364e;
+  display:inline-block; border-radius:20px; padding:5px 9px;
+  font-size:11px; font-weight:700; background:#27364e;
 }
-
-.pill.high, .pill.critical {
-  color: #ff8290;
-  background: #482330;
+.pill.high,.pill.critical { color:#ff8290; background:#482330; }
+.pill.medium { color:#f5c76a; background:#44371e; }
+.pill.low,.pill.resolved { color:#55dba9; background:#173d35; }
+.pill.pending { color:#f5c76a; background:#44371e; }
+.empty { text-align:center; padding:35px; color:var(--muted); }
+.detail-grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;
 }
-
-.pill.medium {
-  color: #f5c76a;
-  background: #44371e;
+.detail-box {
+  background:var(--panel2); border:1px solid var(--border);
+  border-radius:9px; padding:15px; min-width:0;
 }
-
-.pill.low, .pill.resolved {
-  color: #55dba9;
-  background: #173d35;
+.detail-label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.6px; }
+.detail-value { margin-top:8px; font-size:14px; overflow-wrap:anywhere; }
+.detail-box.full { grid-column:1/-1; }
+.detail-box ul { margin:9px 0 0; padding-left:19px; color:var(--text); }
+.detail-box li { margin:7px 0; font-size:13px; }
+.score-track { height:8px; border-radius:10px; background:#263650; margin-top:10px; overflow:hidden; }
+.score-fill { height:100%; width:0; background:var(--blue); border-radius:10px; }
+.footer { color:var(--muted); font-size:12px; text-align:center; padding:20px; }
+#message { color:var(--muted); font-size:12px; margin-top:12px; }
+.success-text { color:var(--green)!important; }
+.error-text { color:var(--red)!important; }
+.small-note { font-size:12px; color:var(--muted); margin-top:12px; }
+@media(max-width:900px) {
+  .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .table-wrap { overflow-x:auto; }
+  table { min-width:850px; }
 }
-
-.empty {
-  text-align: center;
-  padding: 35px;
-  color: var(--muted);
-}
-
-.footer {
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
-  padding: 20px;
-}
-
-#message {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 12px;
-}
-
-@media(max-width: 850px) {
-  .metrics { grid-template-columns: repeat(2, 1fr); }
-  .table-wrap { overflow-x: auto; }
-  table { min-width: 700px; }
-}
-
-@media(max-width: 450px) {
-  .metrics { grid-template-columns: 1fr 1fr; }
-  .metric-value { font-size: 25px; }
-  main { padding: 22px 4%; }
+@media(max-width:500px) {
+  .metrics { grid-template-columns:1fr 1fr; }
+  .metric-value { font-size:25px; }
+  main { padding:22px 4%; }
+  .detail-grid { grid-template-columns:1fr; }
+  .detail-box.full { grid-column:auto; }
 }
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="brand">
-    <div class="logo">◈</div>
+    <div class="logo">CS</div>
     <div>
       <h1>CloudSentinel</h1>
       <div class="subtitle">INTELLIGENT AWS RELIABILITY PLATFORM</div>
     </div>
   </div>
-
   <div class="connection">
     <span class="dot" id="connectionDot"></span>
     <span id="connectionText">Connecting to AWS...</span>
@@ -255,41 +137,35 @@ tr:last-child td { border-bottom: none; }
 </header>
 
 <main>
-
   <div class="page-heading">
     <div>
       <h2>Reliability Overview</h2>
-      <div class="muted">Live incident monitoring · AWS Mumbai · ap-south-1</div>
+      <div class="muted">Live incident monitoring | AWS Mumbai | ap-south-1</div>
     </div>
-    <button id="refreshButton" onclick="loadDashboard()">↻ Refresh</button>
+    <button id="refreshButton" onclick="loadDashboard()">Refresh Data</button>
   </div>
 
   <div class="metrics">
-
     <div class="card">
       <div class="card-label">Total Incidents</div>
       <div class="metric-value blue" id="totalCount">--</div>
-      <div class="metric-note">Incidents recorded in AWS</div>
+      <div class="metric-note">Records returned by the API</div>
     </div>
-
     <div class="card">
       <div class="card-label">Open Incidents</div>
       <div class="metric-value yellow" id="openCount">--</div>
       <div class="metric-note">Not yet resolved</div>
     </div>
-
     <div class="card">
       <div class="card-label">High / Critical</div>
       <div class="metric-value red" id="criticalCount">--</div>
       <div class="metric-note">High-priority incidents</div>
     </div>
-
     <div class="card">
       <div class="card-label">Resolved</div>
       <div class="metric-value green" id="resolvedCount">--</div>
-      <div class="metric-note">Successfully resolved status</div>
+      <div class="metric-note">Marked as resolved</div>
     </div>
-
   </div>
 
   <section class="section">
@@ -297,7 +173,6 @@ tr:last-child td { border-bottom: none; }
       <h3>Incident Activity</h3>
       <span class="muted" id="lastUpdated">Waiting for data...</span>
     </div>
-
     <div class="table-wrap">
       <table>
         <thead>
@@ -307,13 +182,25 @@ tr:last-child td { border-bottom: none; }
             <th>Resource</th>
             <th>Severity</th>
             <th>Status</th>
+            <th>Risk Level</th>
             <th>Detected At</th>
           </tr>
         </thead>
         <tbody id="incidentTable">
-          <tr><td colspan="6" class="empty">Loading incidents...</td></tr>
+          <tr><td colspan="7" class="empty">Loading incidents...</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="small-note">Select an incident row to inspect its analysis and recovery recommendations.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h3>Incident Intelligence</h3>
+      <span class="muted" id="selectedIncidentLabel">Select an incident above</span>
+    </div>
+    <div id="incidentDetails" class="empty">
+      Incident analysis, root cause and recovery information will appear here.
     </div>
   </section>
 
@@ -322,52 +209,52 @@ tr:last-child td { border-bottom: none; }
       <h3>Incident Simulator</h3>
       <span class="muted">Submit a synthetic test incident</span>
     </div>
-
     <p class="muted">
-      This sends a test event to the CloudSentinel API.
-      It does not perform any infrastructure remediation.
+      This sends a test incident to the CloudSentinel API.
+      It does not execute infrastructure remediation.
     </p>
-
-    <button id="testButton" onclick="createTestIncident()">
-      + Create Test Incident
-    </button>
-
+    <button id="testButton" onclick="createTestIncident()">+ Create Test Incident</button>
     <div id="message"></div>
   </section>
 
   <div class="footer">
-    CloudSentinel · AWS Reliability Engineering · Auto-refresh every 5 seconds
+    CloudSentinel | AWS Reliability Engineering | Auto-refresh every 15 seconds
+    <br>No automatic remediation is executed by this dashboard.
   </div>
-
 </main>
 
 <script>
-const API_URL =
-  "https://f9n7ie611h.execute-api.ap-south-1.amazonaws.com";
+"use strict";
 
+const API_URL = "https://f9n7ie611h.execute-api.ap-south-1.amazonaws.com";
 const table = document.getElementById("incidentTable");
+
+let currentIncidents = [];
+let selectedIncidentId = null;
+let requestInProgress = false;
+
+function safe(value) {
+  return String(value ?? "-").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+
+function parseObject(value) {
+  if (!value) return {};
+  if (typeof value === "object") return value;
+  try { return JSON.parse(value); }
+  catch { return {}; }
+}
 
 function setConnection(online) {
   document.getElementById("connectionDot").className =
     online ? "dot online" : "dot offline";
-
   document.getElementById("connectionText").textContent =
-    online ? "AWS API Connected" : "API Connection Failed";
-}
-
-function safe(value) {
-  return String(value ?? "-").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+    online ? "AWS API Connected" : "AWS API Connection Failed";
 }
 
 function severityClass(value) {
   const severity = String(value || "").toLowerCase();
-
   if (severity === "critical") return "critical";
   if (severity === "high") return "high";
   if (severity === "medium") return "medium";
@@ -375,72 +262,198 @@ function severityClass(value) {
 }
 
 function statusClass(value) {
-  return String(value || "").toLowerCase() === "resolved"
-    ? "resolved" : "";
+  return String(value || "").toLowerCase() === "resolved" ? "resolved" : "";
+}
+
+function formatDate(value) {
+  if (!value) return "-";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "-" : date.toLocaleString();
+}
+
+function workflowFor(item) {
+  return parseObject(item.recovery_workflow_json);
+}
+
+function analysisFor(item) {
+  const workflow = workflowFor(item);
+  return parseObject(item.analysis_json || workflow.incident_analysis);
+}
+
+function riskFor(item) {
+  const analysis = analysisFor(item);
+  return analysis.risk_analysis || {};
+}
+
+function rootCauseFor(item) {
+  const analysis = analysisFor(item);
+  return analysis.root_cause_analysis || {};
+}
+
+function dependencyFor(item) {
+  const analysis = analysisFor(item);
+  return analysis.dependency_analysis || {};
 }
 
 function renderIncidents(incidents) {
   if (!incidents.length) {
-    table.innerHTML =
-      '<tr><td colspan="6" class="empty">No incidents found.</td></tr>';
+    table.innerHTML = '<tr><td colspan="7" class="empty">No incidents found.</td></tr>';
+    document.getElementById("incidentDetails").textContent = "No incident details available.";
+    document.getElementById("selectedIncidentLabel").textContent = "No incidents";
     return;
   }
 
   table.innerHTML = incidents.map(item => {
-    const date = item.detected_at
-      ? new Date(item.detected_at).toLocaleString()
-      : "-";
+    const selected = item.incident_id === selectedIncidentId ? "selected" : "";
+    const risk = riskFor(item);
+    const riskLevel = item.risk_level || risk.risk_level || "-";
 
     return `
-      <tr>
+      <tr class="${selected}" data-id="${safe(item.incident_id)}">
         <td>${safe(item.incident_id)}</td>
         <td>${safe(item.incident_type)}</td>
         <td>${safe(item.resource_id)}</td>
-        <td>
-          <span class="pill ${severityClass(item.severity)}">
-            ${safe(item.severity)}
-          </span>
-        </td>
-        <td>
-          <span class="pill ${statusClass(item.status)}">
-            ${safe(item.status)}
-          </span>
-        </td>
-        <td>${safe(date)}</td>
-      </tr>
-    `;
+        <td><span class="pill ${severityClass(item.severity)}">${safe(item.severity)}</span></td>
+        <td><span class="pill ${statusClass(item.status)}">${safe(item.status)}</span></td>
+        <td><span class="pill ${severityClass(riskLevel)}">${safe(riskLevel)}</span></td>
+        <td>${safe(formatDate(item.detected_at))}</td>
+      </tr>`;
   }).join("");
+
+  table.querySelectorAll("tr[data-id]").forEach(row => {
+    row.addEventListener("click", () => {
+      selectedIncidentId = row.dataset.id;
+      renderIncidents(currentIncidents);
+      const selected = currentIncidents.find(item => item.incident_id === selectedIncidentId);
+      if (selected) renderDetails(selected);
+    });
+  });
+
+  let selected = incidents.find(item => item.incident_id === selectedIncidentId);
+  if (!selected) {
+    selected = incidents[0];
+    selectedIncidentId = selected.incident_id;
+  }
+  renderDetails(selected);
+}
+
+function renderDetails(item) {
+  const workflow = workflowFor(item);
+  const analysis = analysisFor(item);
+  const risk = riskFor(item);
+  const root = rootCauseFor(item);
+  const dependency = dependencyFor(item);
+  const recommendations = workflow.recovery_recommendations || {};
+  const actions = recommendations.recommendations || [];
+  const approvals = workflow.approval_requests || [];
+  const checks = root.recommended_checks || [];
+  const reasons = root.possible_reasons || [];
+  const riskScore = Number(risk.risk_score ?? item.dependency_score ?? 0);
+  const dependencyScore = Number(dependency.dependency_score ?? item.dependency_score ?? 0);
+
+  const actionHtml = actions.length
+    ? actions.map(action => `
+      <li>
+        <strong>${safe(action.action)}</strong> — ${safe(action.description)}
+        <br><span class="pill ${action.requires_approval ? "pending" : "low"}">
+          ${action.requires_approval ? "Approval required" : "Read-only recommendation"}
+        </span>
+      </li>`).join("")
+    : "<li>No recovery recommendations returned.</li>";
+
+  const approvalHtml = approvals.length
+    ? approvals.map(approval => `
+      <li>
+        ${safe(approval.action)}:
+        <strong>${safe(approval.approval_status)}</strong>
+        — ${safe(approval.safety_status)}
+      </li>`).join("")
+    : "<li>No approval requests returned.</li>";
+
+  document.getElementById("selectedIncidentLabel").textContent =
+    item.incident_id || "Selected incident";
+
+  document.getElementById("incidentDetails").innerHTML = `
+    <div class="detail-grid">
+      <div class="detail-box">
+        <div class="detail-label">Incident ID</div>
+        <div class="detail-value">${safe(item.incident_id)}</div>
+      </div>
+      <div class="detail-box">
+        <div class="detail-label">Resource</div>
+        <div class="detail-value">${safe(item.resource_id)}</div>
+      </div>
+      <div class="detail-box">
+        <div class="detail-label">Risk Score</div>
+        <div class="detail-value">${safe(riskScore)} / 100 · ${safe(risk.risk_level || item.risk_level || "Unknown")}</div>
+        <div class="score-track"><div class="score-fill" style="width:${Math.max(0,Math.min(100,riskScore))}%"></div></div>
+      </div>
+      <div class="detail-box">
+        <div class="detail-label">Dependency Impact</div>
+        <div class="detail-value">${safe(dependencyScore)} / 100 · ${safe(dependency.affected_count ?? 0)} affected resources</div>
+        <div class="score-track"><div class="score-fill" style="width:${Math.max(0,Math.min(100,dependencyScore))}%"></div></div>
+      </div>
+      <div class="detail-box full">
+        <div class="detail-label">Probable Root Cause</div>
+        <div class="detail-value">${safe(item.probable_root_cause || root.probable_root_cause || "Not available")}</div>
+        <p class="muted">${safe(root.explanation || item.description || "")}</p>
+      </div>
+      <div class="detail-box">
+        <div class="detail-label">Possible Reasons</div>
+        <ul>${reasons.length ? reasons.map(x => `<li>${safe(x)}</li>`).join("") : "<li>Not available</li>"}</ul>
+      </div>
+      <div class="detail-box">
+        <div class="detail-label">Recommended Checks</div>
+        <ul>${checks.length ? checks.map(x => `<li>${safe(x)}</li>`).join("") : "<li>Not available</li>"}</ul>
+      </div>
+      <div class="detail-box full">
+        <div class="detail-label">Recovery Recommendations</div>
+        <ul>${actionHtml}</ul>
+      </div>
+      <div class="detail-box full">
+        <div class="detail-label">Human Approval Status</div>
+        <div class="detail-value">
+          ${safe(workflow.workflow_status || item.workflow_status || "Not available")}
+          · Execution allowed: ${workflow.execution_allowed === true ? "Yes" : "No"}
+        </div>
+        <ul>${approvalHtml}</ul>
+      </div>
+    </div>
+    <div class="small-note">
+      Analysis is based on the API incident record. Recommendations are not proof of a live root cause.
+      This dashboard does not execute remediation.
+    </div>`;
 }
 
 async function loadDashboard() {
+  if (requestInProgress) return;
+  requestInProgress = true;
+
   const refreshButton = document.getElementById("refreshButton");
   refreshButton.disabled = true;
 
   try {
     const response = await fetch(`${API_URL}/incidents`, {
-      method: "GET"
+      method:"GET",
+      headers: { "Accept":"application/json" }
     });
 
-    if (!response.ok) {
-      throw new Error(`API returned HTTP ${response.status}`);
-    }
+    if (!response.ok) throw new Error(`API returned HTTP ${response.status}`);
 
     const data = await response.json();
-    const incidents = Array.isArray(data.incidents)
-      ? data.incidents : [];
+    if (!Array.isArray(data.incidents)) {
+      throw new Error("API response does not contain an incidents array");
+    }
 
-    const total = Number(data.count ?? incidents.length);
+    currentIncidents = data.incidents;
 
-    const resolved = incidents.filter(item =>
+    const total = currentIncidents.length;
+    const resolved = currentIncidents.filter(item =>
       String(item.status || "").toUpperCase() === "RESOLVED"
     ).length;
-
-    const open = incidents.length - resolved;
-
-    const priority = incidents.filter(item =>
-      ["HIGH", "CRITICAL"].includes(
-        String(item.severity || "").toUpperCase()
-      )
+    const open = total - resolved;
+    const priority = currentIncidents.filter(item =>
+      ["HIGH","CRITICAL"].includes(String(item.severity || "").toUpperCase())
     ).length;
 
     document.getElementById("totalCount").textContent = total;
@@ -448,23 +461,23 @@ async function loadDashboard() {
     document.getElementById("criticalCount").textContent = priority;
     document.getElementById("resolvedCount").textContent = resolved;
 
-    renderIncidents(incidents);
+    renderIncidents(currentIncidents);
+    setConnection(true);
 
     document.getElementById("lastUpdated").textContent =
-      "Updated: " + new Date().toLocaleTimeString();
-
-    setConnection(true);
+      "Last updated: " + new Date().toLocaleTimeString();
 
   } catch (error) {
     setConnection(false);
     document.getElementById("lastUpdated").textContent =
-      "Unable to retrieve live data";
-
-    table.innerHTML =
-      `<tr><td colspan="6" class="empty">${safe(error.message)}</td></tr>`;
-
+      "Refresh failed: " + error.message;
+    // Keep the last successful data visible during temporary API errors.
+    if (!currentIncidents.length) {
+      table.innerHTML = `<tr><td colspan="7" class="empty">${safe(error.message)}</td></tr>`;
+    }
   } finally {
     refreshButton.disabled = false;
+    requestInProgress = false;
   }
 }
 
@@ -472,47 +485,48 @@ async function createTestIncident() {
   const button = document.getElementById("testButton");
   const message = document.getElementById("message");
 
+  if (button.disabled) return;
   button.disabled = true;
-  message.textContent = "Submitting test incident...";
+  message.className = "";
+  message.textContent = "Submitting test incident to AWS API...";
 
   const incident = {
-    incident_type: "HIGH_CPU",
-    resource_id: "i-cloudsentinel-dashboard-test",
-    severity: "HIGH",
-    description: "Synthetic incident submitted from CloudSentinel live dashboard"
+    incident_type:"HIGH_CPU",
+    resource_id:"i-cloudsentinel-dashboard-test",
+    severity:"HIGH",
+    description:"Synthetic incident submitted from CloudSentinel dashboard"
   };
 
   try {
     const response = await fetch(`${API_URL}/incidents`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(incident)
+      method:"POST",
+      headers: { "Content-Type":"application/json", "Accept":"application/json" },
+      body:JSON.stringify(incident)
     });
 
-    const result = await response.json();
-
+    const result = await response.json().catch(() => ({}));
     if (!response.ok) {
       throw new Error(result.message || `HTTP ${response.status}`);
     }
 
+    message.className = "success-text";
     message.textContent =
-      `Incident accepted: ${result.incident_id || "ID pending"} · Status: ${result.status || "QUEUED"}`;
+      `Incident submitted successfully. ID: ${result.incident_id || "See refreshed incident list"}`;
 
-    setTimeout(loadDashboard, 1500);
+    await loadDashboard();
 
   } catch (error) {
+    message.className = "error-text";
     message.textContent = "Submission failed: " + error.message;
-
   } finally {
     button.disabled = false;
   }
 }
 
 loadDashboard();
-setInterval(loadDashboard, 5000);
+setInterval(() => {
+  if (!document.hidden) loadDashboard();
+}, 15000);
 </script>
-
 </body>
 </html>
