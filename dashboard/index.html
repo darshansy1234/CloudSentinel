@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudSentinel | Reliability Console</title>
+
+<style>
+:root {
+  --bg: #080d19;
+  --panel: #111a2b;
+  --panel2: #162238;
+  --border: #263650;
+  --text: #edf3ff;
+  --muted: #91a2bd;
+  --blue: #58a6ff;
+  --green: #36d399;
+  --red: #ff657a;
+  --yellow: #f5bd4f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+}
+
+header {
+  padding: 20px 5%;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  background: #0d1525;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #17365c;
+  color: #75baff;
+  font-size: 23px;
+}
+
+h1 { font-size: 21px; margin: 0; }
+.subtitle { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--yellow);
+}
+
+.dot.online { background: var(--green); }
+.dot.offline { background: var(--red); }
+
+main {
+  max-width: 1450px;
+  margin: auto;
+  padding: 30px 5%;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+h2 { margin: 0; font-size: 23px; }
+.muted { color: var(--muted); font-size: 13px; margin-top: 7px; }
+
+button {
+  border: 0;
+  padding: 11px 16px;
+  border-radius: 8px;
+  color: white;
+  background: #2366b5;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover { background: #347fda; }
+button:disabled { opacity: .5; cursor: wait; }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.card, .section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.card { padding: 21px; }
+
+.card-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.metric-value {
+  font-size: 32px;
+  font-weight: 700;
+  margin-top: 14px;
+}
+
+.metric-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.blue { color: var(--blue); }
+.green { color: var(--green); }
+.red { color: var(--red); }
+.yellow { color: var(--yellow); }
+
+.section { padding: 22px; margin-bottom: 22px; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.section-heading h3 { margin: 0; font-size: 16px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 500;
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 15px 10px;
+  border-bottom: 1px solid #202d43;
+}
+
+tr:last-child td { border-bottom: none; }
+
+.pill {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #27364e;
+}
+
+.pill.high, .pill.critical {
+  color: #ff8290;
+  background: #482330;
+}
+
+.pill.medium {
+  color: #f5c76a;
+  background: #44371e;
+}
+
+.pill.low, .pill.resolved {
+  color: #55dba9;
+  background: #173d35;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px;
+  color: var(--muted);
+}
+
+.footer {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  padding: 20px;
+}
+
+#message {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+@media(max-width: 850px) {
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .table-wrap { overflow-x: auto; }
+  table { min-width: 700px; }
+}
+
+@media(max-width: 450px) {
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .metric-value { font-size: 25px; }
+  main { padding: 22px 4%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">◈</div>
+    <div>
+      <h1>CloudSentinel</h1>
+      <div class="subtitle">INTELLIGENT AWS RELIABILITY PLATFORM</div>
+    </div>
+  </div>
+
+  <div class="connection">
+    <span class="dot" id="connectionDot"></span>
+    <span id="connectionText">Connecting to AWS...</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="page-heading">
+    <div>
+      <h2>Reliability Overview</h2>
+      <div class="muted">Live incident monitoring · AWS Mumbai · ap-south-1</div>
+    </div>
+    <button id="refreshButton" onclick="loadDashboard()">↻ Refresh</button>
+  </div>
+
+  <div class="metrics">
+
+    <div class="card">
+      <div class="card-label">Total Incidents</div>
+      <div class="metric-value blue" id="totalCount">--</div>
+      <div class="metric-note">Incidents recorded in AWS</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Open Incidents</div>
+      <div class="metric-value yellow" id="openCount">--</div>
+      <div class="metric-note">Not yet resolved</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">High / Critical</div>
+      <div class="metric-value red" id="criticalCount">--</div>
+      <div class="metric-note">High-priority incidents</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Resolved</div>
+      <div class="metric-value green" id="resolvedCount">--</div>
+      <div class="metric-note">Successfully resolved status</div>
+    </div>
+
+  </div>
+
+  <section class="section">
+    <div class="section-heading">
+      <h3>Incident Activity</h3>
+      <span class="muted" id="lastUpdated">Waiting for data...</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Incident ID</th>
+            <th>Incident Type</th>
+            <th>Resource</th>
+            <th>Severity</th>
+            <th>Status</th>
+            <th>Detected At</th>
+          </tr>
+        </thead>
+        <tbody id="incidentTable">
+          <tr><td colspan="6" class="empty">Loading incidents...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h3>Incident Simulator</h3>
+      <span class="muted">Submit a synthetic test incident</span>
+    </div>
+
+    <p class="muted">
+      This sends a test event to the CloudSentinel API.
+      It does not perform any infrastructure remediation.
+    </p>
+
+    <button id="testButton" onclick="createTestIncident()">
+      + Create Test Incident
+    </button>
+
+    <div id="message"></div>
+  </section>
+
+  <div class="footer">
+    CloudSentinel · AWS Reliability Engineering · Auto-refresh every 5 seconds
+  </div>
+
+</main>
+
+<script>
+const API_URL =
+  "https://f9n7ie611h.execute-api.ap-south-1.amazonaws.com";
+
+const table = document.getElementById("incidentTable");
+
+function setConnection(online) {
+  document.getElementById("connectionDot").className =
+    online ? "dot online" : "dot offline";
+
+  document.getElementById("connectionText").textContent =
+    online ? "AWS API Connected" : "API Connection Failed";
+}
+
+function safe(value) {
+  return String(value ?? "-").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function severityClass(value) {
+  const severity = String(value || "").toLowerCase();
+
+  if (severity === "critical") return "critical";
+  if (severity === "high") return "high";
+  if (severity === "medium") return "medium";
+  return "low";
+}
+
+function statusClass(value) {
+  return String(value || "").toLowerCase() === "resolved"
+    ? "resolved" : "";
+}
+
+function renderIncidents(incidents) {
+  if (!incidents.length) {
+    table.innerHTML =
+      '<tr><td colspan="6" class="empty">No incidents found.</td></tr>';
+    return;
+  }
+
+  table.innerHTML = incidents.map(item => {
+    const date = item.detected_at
+      ? new Date(item.detected_at).toLocaleString()
+      : "-";
+
+    return `
+      <tr>
+        <td>${safe(item.incident_id)}</td>
+        <td>${safe(item.incident_type)}</td>
+        <td>${safe(item.resource_id)}</td>
+        <td>
+          <span class="pill ${severityClass(item.severity)}">
+            ${safe(item.severity)}
+          </span>
+        </td>
+        <td>
+          <span class="pill ${statusClass(item.status)}">
+            ${safe(item.status)}
+          </span>
+        </td>
+        <td>${safe(date)}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+async function loadDashboard() {
+  const refreshButton = document.getElementById("refreshButton");
+  refreshButton.disabled = true;
+
+  try {
+    const response = await fetch(`${API_URL}/incidents`, {
+      method: "GET"
+    });
+
+    if (!response.ok) {
+      throw new Error(`API returned HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    const incidents = Array.isArray(data.incidents)
+      ? data.incidents : [];
+
+    const total = Number(data.count ?? incidents.length);
+
+    const resolved = incidents.filter(item =>
+      String(item.status || "").toUpperCase() === "RESOLVED"
+    ).length;
+
+    const open = incidents.length - resolved;
+
+    const priority = incidents.filter(item =>
+      ["HIGH", "CRITICAL"].includes(
+        String(item.severity || "").toUpperCase()
+      )
+    ).length;
+
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("openCount").textContent = open;
+    document.getElementById("criticalCount").textContent = priority;
+    document.getElementById("resolvedCount").textContent = resolved;
+
+    renderIncidents(incidents);
+
+    document.getElementById("lastUpdated").textContent =
+      "Updated: " + new Date().toLocaleTimeString();
+
+    setConnection(true);
+
+  } catch (error) {
+    setConnection(false);
+    document.getElementById("lastUpdated").textContent =
+      "Unable to retrieve live data";
+
+    table.innerHTML =
+      `<tr><td colspan="6" class="empty">${safe(error.message)}</td></tr>`;
+
+  } finally {
+    refreshButton.disabled = false;
+  }
+}
+
+async function createTestIncident() {
+  const button = document.getElementById("testButton");
+  const message = document.getElementById("message");
+
+  button.disabled = true;
+  message.textContent = "Submitting test incident...";
+
+  const incident = {
+    incident_type: "HIGH_CPU",
+    resource_id: "i-cloudsentinel-dashboard-test",
+    severity: "HIGH",
+    description: "Synthetic incident submitted from CloudSentinel live dashboard"
+  };
+
+  try {
+    const response = await fetch(`${API_URL}/incidents`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(incident)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || `HTTP ${response.status}`);
+    }
+
+    message.textContent =
+      `Incident accepted: ${result.incident_id || "ID pending"} · Status: ${result.status || "QUEUED"}`;
+
+    setTimeout(loadDashboard, 1500);
+
+  } catch (error) {
+    message.textContent = "Submission failed: " + error.message;
+
+  } finally {
+    button.disabled = false;
+  }
+}
+
+loadDashboard();
+setInterval(loadDashboard, 5000);
+</script>
+
+</body>
+</html>

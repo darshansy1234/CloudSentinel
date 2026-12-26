@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# AWS credentials
+.aws/
+*.pem
+*.key
+.env
+.env.*
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Local test artifacts
+packages/lambda_package_test/
+reports/generated/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+# Local Lambda build and extracted test folders
+packages/lambda_build/
+packages/lambda_package_test/
+
+# Old handler backups
+*.backup
+*.pre_completion_backup.py
+*.recovered.py
+
+# Terraform state and plans
+*.tfstate
+*.tfstate.*
+*.tfplan
